@@ -1,5 +1,44 @@
 # Changelog
 
+## [9.8.3](https://github.com/mediacms-io/mediacms/compare/v9.8.2...v9.8.3) (2026-12-02)
+
+### Bug Fixes
+
+* improve media review logic to handle string inputs correctly ([#1633](https://github.com/mediacms-io/mediacms/issues/1633)) ([b87781a](https://github.com/mediacms-io/mediacms/commit/b87781a02d22f141e94b5ec29a2a647e2d9e783f))
+
+### Documentation
+
+* add AGENTS.md with guidance for AI coding agents ([#1620](https://github.com/mediacms-io/mediacms/issues/1620)) ([2f3ddbe](https://github.com/mediacms-io/mediacms/commit/2f3ddbe682e6c0443ffdea6b716c70b1349394d3))
+* AGENTS.md changes ([8680f0c](https://github.com/mediacms-io/mediacms/commit/8680f0c5e6120d1e34b5719f42267f74b9b28feb))
+
+## [9.8.2](https://github.com/mediacms-io/mediacms/compare/v9.8.1...v9.8.2) (2026-12-02)
+
+### Bug Fixes
+
+* playlist optimizations ([#1628](https://github.com/mediacms-io/mediacms/issues/1628)) ([823b555](https://github.com/mediacms-io/mediacms/commit/823b55561053a5903c967c0367c3f7b3054d7576))
+
+## [9.8.1](https://github.com/mediacms-io/mediacms/compare/v9.8.0...v9.8.1) (2026-12-02)
+
+### Bug Fixes
+
+* highlight the home sidebar link on the home page ([#1649](https://github.com/mediacms-io/mediacms/issues/1649)) ([deead90](https://github.com/mediacms-io/mediacms/commit/deead900835c3d6091528dbce3233cba0772c34c))
+
+## [9.8.0](https://github.com/mediacms-io/mediacms/compare/v9.7.1...v9.8.0) (2026-12-02)
+
+### Features
+
+* issues identified by the migration milestone ([#1655](https://github.com/mediacms-io/mediacms/issues/1655)) ([b3e3d46](https://github.com/mediacms-io/mediacms/commit/b3e3d46d2dc87ee3f962d28e8b3f697d3cb28e7a))
+
+### Documentation
+
+* add Simafri to Commercial Hostings ([#1656](https://github.com/mediacms-io/mediacms/issues/1656)) ([787c864](https://github.com/mediacms-io/mediacms/commit/787c864806d31bcad52939562f6c5da52b8f218d))
+
+## [9.7.1](https://github.com/mediacms-io/mediacms/compare/v9.7.0...v9.7.1) (2026-12-02)
+
+### Bug Fixes
+
+* detect videos with an embedded thumbnail as video, not audio ([#1653](https://github.com/mediacms-io/mediacms/issues/1653)) ([354b655](https://github.com/mediacms-io/mediacms/commit/354b655c9dfa67a7f1116b401db711f63fff5453))
+
 ## [9.7.0](https://github.com/mediacms-io/mediacms/compare/v9.6.1...v9.7.0) (2026-11-25)
 
 ### Features

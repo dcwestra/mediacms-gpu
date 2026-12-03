@@ -821,6 +821,31 @@ class MediaBulkUserActions(APIView):
         return Response({"detail": "Course cleanup completed successfully"})
 
 
+class MediaPlaylistMembership(APIView):
+    permission_classes = (permissions.IsAuthenticated,)
+
+    @swagger_auto_schema(
+        manual_parameters=[
+            openapi.Parameter(
+                name='friendly_token',
+                type=openapi.TYPE_STRING,
+                in_=openapi.IN_PATH,
+                description='Media friendly token',
+                required=True,
+            ),
+        ],
+        tags=['Media'],
+        operation_summary='List playlists containing this media',
+        operation_description='Returns current user playlists that contain the given media',
+        responses={200: 'List of { friendly_token }', 404: 'Media not found'},
+    )
+    def get(self, request, friendly_token, format=None):
+        media = get_object_or_404(Media, friendly_token=friendly_token)
+        playlists = Playlist.objects.filter(user=request.user, playlistmedia__media=media).values('friendly_token').distinct()
+        results = [{'friendly_token': p['friendly_token']} for p in playlists]
+        return Response({'results': results})
+
+
 class MediaDetail(APIView):
     """
     Retrieve, update or delete a media instance.
@@ -941,10 +966,10 @@ class MediaDetail(APIView):
             media.encode(profiles=valid_profiles)
             return Response({"detail": "media will be encoded"}, status=status.HTTP_201_CREATED)
         elif action == "review":
-            if result:
-                media.is_reviewed = True
-            elif result is False:
+            if result is False or (isinstance(result, str) and result.strip().lower() in ("false", "0", "no")):
                 media.is_reviewed = False
+            else:
+                media.is_reviewed = True
             media.save(update_fields=["is_reviewed", "listable"])
             return Response({"detail": "media reviewed set"}, status=status.HTTP_201_CREATED)
         return Response(
